@@ -8,6 +8,12 @@ Earlier releases (v0.1.0–v0.19.2) are documented fully in `PRESIDIO-REQ.md`
 
 ## [Unreleased]
 
+### Fixed
+
+- `iga framework-gap` no longer fails with `TypeError` in table mode when
+  `--require-evidence` leaves asserted items: the per-item loop variable shadowed
+  the i18n helper used for the "Asserted, not counted" line.
+
 ### Changed
 
 - **Breaking: Python 3.11 or newer is required** (`requires-python >=3.11`).
