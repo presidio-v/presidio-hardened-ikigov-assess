@@ -398,3 +398,19 @@ def test_new_i18n_keys_bilingual():
     ):
         entry = STRINGS.get(key)
         assert entry and entry.get("de") and entry.get("en"), key
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["iso-gap"],
+        ["euaiact-gap", "-r", "high"],
+        ["framework-gap", "--framework", "nist-ai-rmf"],
+    ],
+)
+def test_gap_commands_print_the_asserted_line_in_table_mode(command):
+    # The table path labels asserted items after the per-item loop; a loop variable
+    # that shadows the i18n helper ``t`` turned that label into a TypeError.
+    r = runner.invoke(app, ["--no-dep-check", *command, "--affirm", ALL, "--require-evidence"])
+    assert r.exit_code == 0, r.output
+    assert "Asserted, not counted" in r.output, r.output

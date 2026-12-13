@@ -1315,10 +1315,10 @@ def framework_gap(
     else:
         colour = {"covered": "green", "partial": "yellow", "gap": "red"}
         console.print(f"\n[bold]{pack.framework_id} v{pack.version}[/bold] — {use_case}\n")
-        for t, c in coverage.items():
+        for item_id, c in coverage.items():
             col = colour.get(c.status.value, "white")
             line = (
-                f"  {t:<4} {pack.name(t, lang):<34} [{col}]{c.status.value.upper():<8}[/{col}] "
+                f"  {item_id:<4} {pack.name(item_id, lang):<34} [{col}]{c.status.value.upper():<8}[/{col}] "
                 f"({c.satisfied}/{c.total})"
             )
             if c.outstanding:
